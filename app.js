@@ -5,8 +5,10 @@ const main = document.getElementById('main');
 const enter = document.getElementById('enter');
 const skip = document.getElementById('skip-boot');
 const video = document.querySelector('.dream-video');
+const bgm = document.getElementById('bgm');
+const musicPlayer = document.getElementById('music-player');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let state = 'entry', timer, audio, master;
+let state = 'entry', timer, audio, master, bgmAutoStarted = false;
 
 // Development preview is enabled only by the sound lab's explicit URL.
 const soundParams = new URLSearchParams(window.location.search);
@@ -77,6 +79,12 @@ function finish(skipped = false) {
   document.body.classList.add('entered');
   main.focus({preventScroll:true});
   if (video) video.play().catch(() => {});
+  if (bgm && !bgmAutoStarted && !devSound) {
+    bgmAutoStarted = true;
+    bgm.muted = false;
+    bgm.volume = 0.45;
+    bgm.play().catch(() => {});
+  }
   if (audio && master) {
     if (skipped) { if(devVoice)devVoice.stop(); master.gain.setTargetAtTime(0, audio.currentTime, .15); }
     else if (!devSound) { tone(523.25,.4,0,'sine',.04); tone(783.99,.6,.1,'sine',.025); }
@@ -87,6 +95,14 @@ async function start() {
   if (state !== 'entry') return;
   state = 'loading';
   initAudio();
+  if (bgm && !devSound) {
+    bgm.volume = 0.45;
+    // Prime media element inside the click gesture so delayed playback works on iOS/mobile.
+    bgm.muted = true;
+    bgm.play().then(() => {
+      if (!bgmAutoStarted) { bgm.pause(); bgm.currentTime = 0; bgm.muted = false; }
+    }).catch(() => { if (!bgmAutoStarted) bgm.muted = false; });
+  }
   if (devReady) await devReady;
   if (state !== 'loading') return;
   entry.hidden = true;
@@ -100,4 +116,38 @@ skip.addEventListener('click', () => finish(true));
 document.addEventListener('keydown', event => {
   if ((state === 'loading' || state === 'revealing') && event.key === 'Escape') { event.preventDefault(); finish(true); }
 });
+const ageWrap = document.querySelector('.age-wrap');
+const ageTrigger = ageWrap && ageWrap.querySelector('.age-trigger');
+if (ageWrap && ageTrigger) {
+  const setAgeTip = open => {
+    ageWrap.classList.toggle('is-open', open);
+    ageTrigger.setAttribute('aria-expanded', String(open));
+  };
+  ageTrigger.addEventListener('click', event => {
+    event.stopPropagation();
+    setAgeTip(!ageWrap.classList.contains('is-open'));
+  });
+  document.addEventListener('click', event => {
+    if (!ageWrap.contains(event.target)) setAgeTip(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && ageWrap.classList.contains('is-open')) setAgeTip(false);
+  });
+}
+if (bgm && musicPlayer) {
+  const syncMusicUi = () => {
+    const playing = !bgm.paused && !bgm.ended;
+    musicPlayer.classList.toggle('is-playing', playing);
+    musicPlayer.setAttribute('aria-pressed', String(playing));
+    musicPlayer.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
+  };
+  musicPlayer.addEventListener('click', () => {
+    bgmAutoStarted = true;
+    if (bgm.paused) { bgm.muted = false; bgm.volume = 0.45; bgm.play().catch(() => {}); }
+    else bgm.pause();
+  });
+  ['play', 'pause', 'ended'].forEach(evt => bgm.addEventListener(evt, syncMusicUi));
+  syncMusicUi();
+  musicPlayer.hidden = false;
+}
 entry.hidden = false;
