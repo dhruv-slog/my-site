@@ -1,0 +1,238 @@
+/* Serif editorial index portfolio */
+.portfolio-items {
+  border-top: 2px solid #fff;
+}
+.project {
+  border-top: 0;
+  border-bottom: 1px solid #2a2a2a;
+  padding: 18px 2px;
+  margin: 0;
+  transition: background-color 140ms ease;
+}
+.project.is-open {
+  background: #050505;
+  padding-inline: 8px;
+}
+.project-head {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.idx-num {
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1;
+  color: #9aa0a6;
+  min-width: 30px;
+  flex: none;
+}
+.project-head h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 400;
+  margin: 0;
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 16px;
+  flex: none;
+}
+.idx-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #3f3f3f;
+  border-radius: 999px;
+  background: #0d0d0d;
+  color: #fff;
+  flex: none;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+.project-head:hover .idx-toggle,
+.idx-toggle:hover {
+  border-color: #fff;
+  background: #1a1a1a;
+}
+.project.is-open .idx-toggle {
+  border-color: #58a6ff;
+  background: #0d1622;
+}
+.idx-toggle .icon-minus,
+.project.is-open .idx-toggle .icon-plus {
+  display: none;
+}
+.project.is-open .idx-toggle .icon-minus {
+  display: block;
+}
+
+.project-meta {
+  display: block;
+  margin: 4px 0 0 42px;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #9aa0a6;
+}
+.project:not(.is-open) .project-desc,
+.project:not(.is-open) .shot-wrap,
+.project:not(.is-open) .misc-list {
+  display: none;
+}
+.project.is-open .project-meta {
+  margin-bottom: 14px;
+}
+.project-desc {
+  margin: 0 0 18px 42px;
+}
+.misc-list {
+  margin: 12px 0 4px 42px;
+  padding-left: 20px;
+}
+
+/* Screenshot wrapper + zoom */
+.shot-wrap {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.shot-zoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  background: #000000cc;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  opacity: .78;
+  transition: opacity 140ms ease, border-color 140ms ease;
+}
+.shot-wrap:hover .shot-zoom,
+.shot-zoom:focus-visible {
+  opacity: 1;
+  border-color: #777;
+}
+.project .shot-wrap .project-shot {
+  margin: 0;
+}
+.project-shot img {
+  filter: grayscale(30%);
+  transition: filter 200ms ease;
+}
+.shot-wrap:hover .project-shot img {
+  filter: none;
+}
+.project[data-cat="motion"] .project-shot {
+  cursor: zoom-in;
+}
+
+/* Lightbox modal */
+.lightbox[hidden] {
+  display: none !important;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #000000e0;
+  backdrop-filter: blur(6px);
+}
+.lightbox-card {
+  width: min(960px, 100%);
+  max-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}
+.lightbox-caption {
+  color: #d0d4da;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lightbox-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+.lightbox-close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #0b0b0b;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+}
+.lightbox-card img {
+  display: block;
+  width: 100%;
+  max-height: calc(92svh - 46px);
+  object-fit: contain;
+  border: 1px solid #2b2b2b;
+  border-radius: 8px;
+  background: #050505;
+}
+
+@media (max-width: 720px) {
+  .project-head {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .idx-num {
+    order: 1;
+  }
+  .project-head h3 {
+    order: 2;
+    flex: 1 1 0;
+    font-size: 21px;
+  }
+  .idx-toggle {
+    order: 3;
+  }
+  .project-links {
+    order: 4;
+    width: 100%;
+    padding-left: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project,
+  .idx-toggle,
+  .shot-zoom,
+  .project-shot img {
+    transition: none;
+  }
+}

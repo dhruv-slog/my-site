@@ -8,8 +8,10 @@
   <title>DHRUV x SLOG</title>
   <link rel="icon" href="assets/slog.png">
   <link rel="stylesheet" href="style.css?v=music-player-7">
+  <link rel="stylesheet" href="portfolio.css?v=3">
   <script>document.documentElement.classList.add('js');</script>
   <script defer src="app.js?v=music-player-4"></script>
+  <script defer src="portfolio.js?v=3"></script>
   <script defer src="updates.js?v=2"></script>
   <script defer src="analytics.js?v=1"></script>
 </head>
@@ -23,83 +25,101 @@
     </button>
   </div>
   <main id="main" tabindex="-1">
-    <h1>welcome to my sick ass portfolio</h1>
+    <h1>welcome to my sick ass site</h1>
     <p class="bio">dhruv sharan, <span class="age-wrap"><button type="button" class="age-trigger" aria-expanded="false" aria-describedby="birthday-tip">18</button><span id="birthday-tip" class="age-tip" role="tooltip">27 july 2008</span></span> — building dope shit since 2018. pursuing cse next year, aiming for 100k mrr by end of Q4 2027.</p>
-    <section class="portfolio" aria-labelledby="portfolio-heading">
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-heading">
       <h2 id="portfolio-heading">portfolio</h2>
-      <article class="project">
-        <div class="project-head">
-          <h3>theslog used tech</h3>
-          <div class="project-links">
-            <a href="https://used.theslog.online" target="_blank" rel="noopener noreferrer">used.theslog.online</a>
-            <a href="https://t.me/sloxusedtech" target="_blank" rel="noopener noreferrer">telegram channel</a>
-          </div>
-        </div>
-        <p class="project-meta">60k+ ads scraped · 30k+ reddit impressions · generated early cash · now free for everyone (ad-ready)</p>
-        <p class="project-desc">bot that scrapes used-tech subreddits every ~5 minutes (60k+ ads scraped so far) and sends raw posts and images through an AI LLM to extract price, area, condition, description, and photos — then publishes clean deals to <a href="https://used.theslog.online" target="_blank" rel="noopener noreferrer">used.theslog.online</a> and <a href="https://t.me/sloxusedtech" target="_blank" rel="noopener noreferrer">telegram</a> so you can browse deals anywhere without digging through reddit.</p>
-        <a class="project-shot" href="https://used.theslog.online" target="_blank" rel="noopener noreferrer" aria-label="Open THESLOG USED TECH live site">
-          <img src="assets/used-tech.jpg" alt="THESLOG USED TECH marketplace showing categorized used PC parts, pricing, location, and condition extracted by AI" width="1024" height="832" loading="lazy">
-        </a>
-      </article>
-      <article class="project">
-        <div class="project-head">
-          <h3>sloghost</h3>
-          <div class="project-links">
-            <a href="https://admin.theslog.online" target="_blank" rel="noopener noreferrer">admin.theslog.online</a>
-          </div>
-        </div>
-        <p class="project-meta">personal deploy app · cloudflare tunnels · telegram .zip deploy · more updates in Q2 2027</p>
-        <p class="project-desc">runs on any cheap python bot-hosting vps and uses its resources to host static sites, apps, and webhooks — exposed on your own domain over cloudflare tunnels. also pairs with a telegram bot that automatically deploys any site from a .zip upload. currently private at <a href="https://admin.theslog.online" target="_blank" rel="noopener noreferrer">admin.theslog.online</a> (dm me for access); polishing and monetising later.</p>
-        <a class="project-shot" href="https://admin.theslog.online" target="_blank" rel="noopener noreferrer" aria-label="Open SlogHost dashboard at admin.theslog.online">
-          <img src="assets/sloghost.jpg" alt="SlogHost deployment dashboard showing container RAM and storage, active workloads, .zip and GitHub deployment, and Cloudflare tunnel status" width="1024" height="665" loading="lazy">
-        </a>
-      </article>
-      <article class="project">
-        <div class="project-head">
-          <h3>video editing &amp; motion graphics</h3>
-        </div>
-        <p class="project-meta">after effects · 3d motion graphics · client gigs from small to big</p>
-        <p class="project-desc">beyond code, i also do video editing and motion graphics — taking on paid client gigs ranging from small projects to big ones. shown below is a custom 3D housewarming ceremony invitation built completely from scratch in after effects for $14 (very low, did it purely for the love of the game).</p>
-        <div class="project-shot">
-          <img src="assets/motion-graphics.jpg" alt="Adobe After Effects 3D workspace showing a custom housewarming ceremony invitation built with 3D camera and layered motion graphics" width="1024" height="576" loading="lazy">
-        </div>
-      </article>
-      <article class="project">
-        <div class="project-head">
-          <h3>slog wall</h3>
-          <div class="project-links">
-            <a href="https://wall.theslog.online" target="_blank" rel="noopener noreferrer">wall.theslog.online</a>
-          </div>
-        </div>
-        <p class="project-meta">cheap vps · cloudflare turnstile protected · text &amp; photo comments</p>
-        <p class="project-desc">fun public comment wall hosted on a cheap vps where anyone can post comments, replies, and photos. guarded by per-comment cloudflare turnstile verification after my previous wall got botted out past 1k+ impressions and 150+ comments — live at <a href="https://wall.theslog.online" target="_blank" rel="noopener noreferrer">wall.theslog.online</a>.</p>
-        <a class="project-shot" href="https://wall.theslog.online" target="_blank" rel="noopener noreferrer" aria-label="Open slog wall live site at wall.theslog.online">
-          <img src="assets/wall.jpg" alt="slog wall public comment board showing user comments, nested replies, and photo upload support" width="1024" height="576" loading="lazy">
-        </a>
-      </article>
-      <article class="project">
-        <div class="project-head">
-          <h3>notes.theslog</h3>
-          <div class="project-links">
-            <a href="https://notes.theslog.online" target="_blank" rel="noopener noreferrer">notes.theslog.online</a>
-          </div>
-        </div>
-        <p class="project-meta">teenage engineering inspired ui · hosted on sloghost · more entries by end of Q3 2027</p>
-        <p class="project-desc">personal notes site for ideas, bs, work stuff, code, and info — with a UI inspired by teenage engineering. hosted on sloghost via a zero-input agent deploy command; mostly empty for now with more drops coming by end of Q3 2027 at <a href="https://notes.theslog.online" target="_blank" rel="noopener noreferrer">notes.theslog.online</a>.</p>
-        <a class="project-shot" href="https://notes.theslog.online" target="_blank" rel="noopener noreferrer" aria-label="Open notes.theslog live site at notes.theslog.online">
-          <img src="assets/notes.jpg" alt="notes.theslog site with Teenage Engineering inspired grid layout, note cards, and search" width="1024" height="576" loading="lazy">
-        </a>
-      </article>
-      <article class="project misc-projects">
-        <div class="project-head">
-          <h3>miscellaneous</h3>
-        </div>
-        <ul class="misc-list">
-          <li><strong>telegram message forwarder</strong> — uses the user's own account/ID to mirror old and new messages from private, non-forwardable channels.</li>
-          <li><strong>discord selfbot</strong> — quick helper for custom commands, wallet addresses, and chat shortcuts on discord.</li>
-          <li><strong>free trial claimers</strong> — automated trial claimers (all i have to say haha, etc. etc.).</li>
-        </ul>
-      </article>
+      <div class="portfolio-items" id="portfolio-items">
+        <article class="project" data-num="01" data-cat="bots" data-status="LIVE">
+            <div class="project-head">
+              <h3>theslog used tech</h3>
+              <div class="project-links">
+                <a href="https://used.theslog.online" target="_blank" rel="noopener noreferrer">used.theslog.online</a>
+                <a href="https://t.me/sloxusedtech" target="_blank" rel="noopener noreferrer">telegram channel</a>
+              </div>
+            </div>
+            <p class="project-meta">60k+ ads scraped · 30k+ reddit impressions · free for everyone</p>
+            <p class="project-desc">bot that scrapes used-tech subreddits every ~5 minutes (60k+ ads scraped so far) and sends raw posts and images through an AI LLM to extract price, area, condition, description, and photos — then publishes clean deals to <a href="https://used.theslog.online" target="_blank" rel="noopener noreferrer">used.theslog.online</a> and <a href="https://t.me/sloxusedtech" target="_blank" rel="noopener noreferrer">telegram</a> so you can browse deals anywhere without digging through reddit.</p>
+            <div class="shot-wrap">
+              <a class="project-shot" href="https://used.theslog.online" target="_blank" rel="noopener noreferrer" aria-label="Open THESLOG USED TECH live site">
+                <img src="assets/used-tech.jpg" alt="THESLOG USED TECH marketplace showing categorized used PC parts, pricing, location, and condition extracted by AI" width="1024" height="832" loading="lazy">
+              </a>
+              <button type="button" class="shot-zoom" aria-label="Zoom THESLOG USED TECH screenshot">⤢</button>
+            </div>
+          </article>
+          <article class="project" data-num="02" data-cat="apps" data-status="PRIVATE">
+            <div class="project-head">
+              <h3>sloghost</h3>
+              <div class="project-links">
+                <a href="https://admin.theslog.online" target="_blank" rel="noopener noreferrer">admin.theslog.online</a>
+              </div>
+            </div>
+            <p class="project-meta">deployment manager app · cloudflare tunnels · direct .zip deploys · more updates in Q2 2027</p>
+            <p class="project-desc">runs on any cheap python bot-hosting vps and uses its resources to host static sites, apps, and webhooks — exposed on your own domain over cloudflare tunnels. also pairs with a telegram bot that automatically deploys any site from a .zip upload. currently private at <a href="https://admin.theslog.online" target="_blank" rel="noopener noreferrer">admin.theslog.online</a> (dm me for access); polishing and monetising later.</p>
+            <div class="shot-wrap">
+              <a class="project-shot" href="https://admin.theslog.online" target="_blank" rel="noopener noreferrer" aria-label="Open SlogHost dashboard at admin.theslog.online">
+                <img src="assets/sloghost.jpg" alt="SlogHost deployment dashboard showing container RAM and storage, active workloads, .zip and GitHub deployment, and Cloudflare tunnel status" width="1024" height="665" loading="lazy">
+              </a>
+              <button type="button" class="shot-zoom" aria-label="Zoom SlogHost screenshot">⤢</button>
+            </div>
+          </article>
+          <article class="project" data-num="03" data-cat="motion" data-status="GIG">
+            <div class="project-head">
+              <h3>video editing &amp; motion graphics</h3>
+            </div>
+            <p class="project-meta">3d motion graphics · premiere pro · after effects · client work experience</p>
+            <p class="project-desc">beyond code, i also do video editing and motion graphics — taking on paid client gigs ranging from small projects to big ones. shown below is a custom 3D housewarming ceremony invitation built completely from scratch in after effects for $14 (very low, did it purely for the love of the game).</p>
+            <div class="shot-wrap">
+              <div class="project-shot">
+                <img src="assets/motion-graphics.jpg" alt="Adobe After Effects 3D workspace showing a custom housewarming ceremony invitation built with 3D camera and layered motion graphics" width="1024" height="576" loading="lazy">
+              </div>
+              <button type="button" class="shot-zoom" aria-label="Zoom After Effects screenshot">⤢</button>
+            </div>
+          </article>
+          <article class="project" data-num="04" data-cat="apps" data-status="LIVE">
+            <div class="project-head">
+              <h3>slog wall</h3>
+              <div class="project-links">
+                <a href="https://wall.theslog.online" target="_blank" rel="noopener noreferrer">wall.theslog.online</a>
+              </div>
+            </div>
+            <p class="project-meta">personal comment wall · turnstile protected · text &amp; photo comments</p>
+            <p class="project-desc">fun public comment wall hosted on a cheap vps where anyone can post comments, replies, and photos. guarded by per-comment cloudflare turnstile verification after my previous wall got botted out past 1k+ impressions and 150+ comments — live at <a href="https://wall.theslog.online" target="_blank" rel="noopener noreferrer">wall.theslog.online</a>.</p>
+            <div class="shot-wrap">
+              <a class="project-shot" href="https://wall.theslog.online" target="_blank" rel="noopener noreferrer" aria-label="Open slog wall live site at wall.theslog.online">
+                <img src="assets/wall.jpg" alt="slog wall public comment board showing user comments, nested replies, and photo upload support" width="1024" height="576" loading="lazy">
+              </a>
+              <button type="button" class="shot-zoom" aria-label="Zoom slog wall screenshot">⤢</button>
+            </div>
+          </article>
+          <article class="project" data-num="05" data-cat="apps" data-status="LIVE">
+            <div class="project-head">
+              <h3>notes.theslog</h3>
+              <div class="project-links">
+                <a href="https://notes.theslog.online" target="_blank" rel="noopener noreferrer">notes.theslog.online</a>
+              </div>
+            </div>
+            <p class="project-meta">personal notes / blog / ideas site · more entries by end of Q3 2027</p>
+            <p class="project-desc">personal notes site for ideas, bs, work stuff, code, and info — with a UI inspired by teenage engineering. hosted on sloghost via a zero-input agent deploy command; mostly empty for now with more drops coming by end of Q3 2027 at <a href="https://notes.theslog.online" target="_blank" rel="noopener noreferrer">notes.theslog.online</a>.</p>
+            <div class="shot-wrap">
+              <a class="project-shot" href="https://notes.theslog.online" target="_blank" rel="noopener noreferrer" aria-label="Open notes.theslog live site at notes.theslog.online">
+                <img src="assets/notes.jpg" alt="notes.theslog site with Teenage Engineering inspired grid layout, note cards, and search" width="1024" height="576" loading="lazy">
+              </a>
+              <button type="button" class="shot-zoom" aria-label="Zoom notes.theslog screenshot">⤢</button>
+            </div>
+          </article>
+          <article class="project misc-projects" data-num="06" data-cat="misc" data-status="SCRIPTS">
+            <div class="project-head">
+              <h3>miscellaneous</h3>
+            </div>
+            <p class="project-meta">telegram forwarder · discord selfbot · automation &amp; trial scripts</p>
+            <ul class="misc-list">
+              <li><strong>telegram message forwarder</strong> — uses the user's own account/ID to mirror old and new messages from private, non-forwardable channels.</li>
+              <li><strong>discord selfbot</strong> — quick helper for custom commands, wallet addresses, and chat shortcuts on discord.</li>
+              <li><strong>free trial claimers</strong> — automated trial claimers (all i have to say haha, etc. etc.).</li>
+            </ul>
+        </article>
+      </div>
     </section>
     <p class="coming-soon">MORE COMING IN Q2 2027</p>
     <nav class="socials" aria-label="Social links">
@@ -126,5 +146,17 @@
     </span>
     <span class="music-viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
   </button>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+    <div class="lightbox-card">
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightbox-caption"></span>
+        <div class="lightbox-actions">
+          <a class="lightbox-visit" id="lightbox-visit" href="#" target="_blank" rel="noopener noreferrer" hidden>open site ↗</a>
+          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
+        </div>
+      </div>
+      <img id="lightbox-img" src="" alt="">
+    </div>
+  </div>
 </body>
 </html>
